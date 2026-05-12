@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeCalc v2.0</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: #1b1b1b;
+        padding: 30px;
+        border-radius: 12px;
+        width: 420px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h1 {
+        margin: 0;
+        font-size: 2rem;
+        text-align: center;
+    }
+    h2 {
+        text-align: center;
+        color: #aaa;
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+    .toggle {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+    .section {
+        margin-bottom: 20px;
+    }
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        color: #ccc;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        margin-bottom: 10px;
+        background: #2a2a2a;
+        color: white;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #00c853;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+    .results {
+        margin-top: 20px;
+        background: #222;
+        padding: 15px;
+        border-radius: 8px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>TRADECALC</h1>
+    <h2>v2.0 — POSITION SIZING · LEVERAGE · RISK/REWARD</h2>
+
+    <div class="toggle">▲ LONG &nbsp;&nbsp; ▼ SHORT</div>
+
+    <div class="section">
+        <label>Total Account Capital</label>
+        <input type="number" id="capital" placeholder="e.g. 10000">
+
+        <label>Amount to Risk on Trade</label>
+        <input type="number" id="risk" placeholder="e.g. 500">
+    </div>
+
+    <div class="section">
+        <label>Entry Price</label>
+        <input type="number" id="entry" placeholder="e.g. 65000">
+
+        <label>Stop Loss Price</label>
+        <input type="number" id="stop" placeholder="e.g. 63500">
+    </div>
+
+    <div class="section">
+        <label>Take Profit Price</label>
+        <input type="number" id="target" placeholder="e.g. 70000">
+    </div>
+
+    <button onclick="calculate()">CALCULATE POSITION</button>
+
+    <div class="results" id="results">
+        <p>Results will appear here.</p>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const risk = parseFloat(document.getElementById('risk').value);
+    const entry = parseFloat(document.getElementById('entry').value);
+    const stop = parseFloat(document.getElementById('stop').value);
+    const target = parseFloat(document.getElementById('target').value);
+
+    if (!risk || !entry || !stop || !target) {
+        document.getElementById('results').innerHTML = '<p>Please fill in all fields.</p>';
+        return;
+    }
+
+    const riskPerUnit = Math.abs(entry - stop);
+    const positionSize = risk / riskPerUnit;
+    const rewardPerUnit = Math.abs(target - entry);
+    const reward = rewardPerUnit * positionSize;
+    const rr = reward / risk;
+
+    document.getElementById('results').innerHTML = `
+        <p><strong>Position Size:</strong> ${positionSize.toFixed(4)}</p>
+        <p><strong>Potential Reward:</strong> $${reward.toFixed(2)}</p>
+        <p><strong>Risk/Reward Ratio:</strong> ${rr.toFixed(2)} : 1</p>
+    `;
+}
+</script>
+</body>
+</html>
